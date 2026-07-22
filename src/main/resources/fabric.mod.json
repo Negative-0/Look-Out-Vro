@@ -1,0 +1,42 @@
+{
+	"schemaVersion": 1,
+	"id": "lookoutvro",
+	"version": "${version}",
+	"name": "Look Out Vro",
+	"description": "Adds a screen to gently warn those not auditorily inclined of creepers. Requested by u/idiot770 on r/feedthebeast.",
+	"authors": [
+		"NegativeZero"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/lookoutvro/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.negativezero.lookoutvro.LookOutVro"
+		],
+		"client": [
+			"com.negativezero.lookoutvro.client.LookOutVroClint"
+		],
+		"modmenu": [
+			"com.negativezero.lookoutvro.client.config.ModMenuScreen"
+    		]
+	},
+	"mixins": [
+		"lookoutvro.mixins.json",
+		{
+			"config": "lookoutvro.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*",
+		"cloth-config": ">=21.11.0"
+	}
+}

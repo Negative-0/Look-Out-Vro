@@ -1,0 +1,83 @@
+{
+  "type": "minecraft:dialog_list",
+  "body": {
+    "type": "minecraft:plain_message",
+    "contents": {
+      "translate": "lookoutvro.options.description"
+    }
+  },
+  "inputs": [
+    {
+      "type": "minecraft:boolean",
+      "key": "lookoutvro_warnScreenEnabled",
+      "label": {
+        "translate": "lookoutvro.option.enabled",
+        "bold": true,
+        "italic": false,
+        "underlined": false
+      },
+      "initial": true
+    },
+    {
+      "type": "minecraft:boolean",
+      "key": "lookoutvro_showDangerArrow",
+      "label": {
+        "translate": "lookoutvro.option.danger_pointer",
+        "hover_event": {
+          "action": "show_text",
+          "value": {
+            "translate": "lookoutvro.options.unimplemented"
+          }
+        }
+      },
+      "initial": false
+    },
+    {
+      "type": "minecraft:number_range",
+      "key": "lookoutvro_screenFadeTicks",
+      "label": {
+        "translate": "lookoutvro.option.screen_fade_ticks"
+      },
+      "start": 1,
+      "end": 100,
+      "step": 1,
+      "initial": 40
+    },
+    {
+      "type": "minecraft:single_option",
+      "key": "",
+      "label": {
+        "translate": "lookoutvro.option.vro_skin",
+        "hover_event": {
+          "action": "show_text",
+          "value": {
+            "translate": "lookoutvro.options.unimplemented"
+          }
+        }
+      },
+      "options": [
+        {
+          "id": "default",
+          "initial": true
+        },
+        "cro",
+        "shmo",
+        "sno",
+        "glo",
+        "vorp"
+      ]
+    }
+  ],
+  "columns": 1,
+  "button_width": 240,
+  "dialogs": [],
+  "exit_action": {
+    "label": {
+      "translate": "gui.back"
+    },
+    "width": 200
+  },
+  "title": {
+    "translate": "lookoutvro.options.title"
+  }
+}
