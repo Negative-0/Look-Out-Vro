@@ -1,18 +1,16 @@
 {
-	"gui.overlay.creeper_warning": "watch out bro...",
-	"lookoutvro.options.title": "L.O.Vro Options",
-	"lookoutvro.options.description": "A list of the settings for configuring the warning screen",
-	"lookoutvro.options.unimplemented": "This feature has not been implemented yet.",
-	"lookoutvro.option.enabled": "Enable Screen",
-	"lookoutvro.option.danger_pointer": "Enable Danger Arrow",
-	"lookoutvro.option.screen_fade_ticks": "Time in ticks for screen fade-in",
-	"lookoutvro.option.vro_skin": "Appearance of friend",
-	
-	"text.autoconfig.lookoutvro.title": "Look Out Vro Options",
-	"text.autoconfig.lookoutvro.option.enabled": "Enable Screen",
-	"text.autoconfig.lookoutvro.option.dangerPointer": "Enable Danger Arrow",
-	"text.autoconfig.lookoutvro.option.dangerPointer.@Tooltip": "This feature has not been implemented yet.",
-	"text.autoconfig.lookoutvro.option.fadeInTicks": "Time in ticks for screen fade-in",
-	"text.autoconfig.lookoutvro.option.vroOutfit": "Appearance of friend",
-	"text.autoconfig.lookoutvro.option.vroOutfit.@Tooltip": "This feature has not been implemented yet."
+  "itemGroup.lookoutvro": "Example Mod Tab",
+  "block.lookoutvro.example_block": "Example Block",
+  "item.lookoutvro.example_item": "Example Item",
+
+  "lookoutvro.configuration.title": "Look Out Vro Configs",
+  "lookoutvro.configuration.section.lookoutvro.common.toml": "Look Out Vro Configs",
+  "lookoutvro.configuration.section.lookoutvro.common.toml.title": "Look Out Vro Configs",
+  "lookoutvro.configuration.enabled": "Enable Screen",
+  "lookoutvro.configuration.dangerPointer": "Enable Danger Arrow",
+  "lookoutvro.configuration.dangerPointer.@Tooltip": "This feature has not been implemented yet.",
+  "lookoutvro.configuration.fadeInTicks": "Time in ticks for screen fade-in",
+  "lookoutvro.configuration.vroOutfit": "Appearance of friend",
+  "lookoutvro.configuration.vroOutfit.@Tooltip": "This feature has not been implemented yet.",
+	"gui.overlay.creeper_warning": "watch out bro..."
 }
