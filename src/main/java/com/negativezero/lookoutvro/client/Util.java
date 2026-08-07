@@ -4,6 +4,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawableHelper;
+import net.minecraft.client.render.GameRenderer;
 import net.minecraft.client.util.Window;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.util.Identifier;
@@ -12,7 +13,7 @@ import net.minecraft.util.math.Vec3i;
 public class Util {
 	
 	public static MatrixStack stack;
-	public final static float HALF_PI = new Float(Math.PI/2.0d);
+	public final static float HALF_PI = Float.valueOf((float) (Math.PI/2.0d));
 
 	public static void renderOverlay(DrawableHelper context, Identifier texture, float opacity) {
 //		int i = ColorHelper.getWhite(opacity);
@@ -38,9 +39,9 @@ public class Util {
 		RenderSystem.disableDepthTest();
 		RenderSystem.depthMask(false);
 		RenderSystem.defaultBlendFunc();
-		RenderSystem.color4f(1.0F, 1.0F, 1.0F, opacity);
-		RenderSystem.disableAlphaTest();
-		mc.getTextureManager().bindTexture(sprite);
+		RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, opacity);
+		RenderSystem.setShader(GameRenderer::getPositionTexShader);
+		RenderSystem.setShaderTexture(0, sprite);
 		DrawableHelper.drawTexture(
 			stack,
 			x,
@@ -55,8 +56,7 @@ public class Util {
 		);
 		RenderSystem.depthMask(true);
 		RenderSystem.enableDepthTest();
-		RenderSystem.enableAlphaTest();
-		RenderSystem.color4f(1.0F, 1.0F, 1.0F, 1.0F);
+		RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
 	}
 
 	public static Vec3i getScaledSize(double ratio, double screenPercent) {

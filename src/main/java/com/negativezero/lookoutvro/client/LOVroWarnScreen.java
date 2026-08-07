@@ -49,7 +49,7 @@ public class LOVroWarnScreen {
 	public static void updateWarning(ClientWorld world) {
 		LookOutVro.LOGGER.info("Updating warn!");
 		MinecraftClient mc = MinecraftClient.getInstance();
-		if (!world.getEntitiesByClass(CreeperEntity.class, Box.method_30048(24, 24, 24).offset(mc.getCameraEntity().getPos()), EntityPredicates.VALID_LIVING_ENTITY).isEmpty()) {
+		if (!world.getEntitiesByClass(CreeperEntity.class, Box.of(mc.getCameraEntity().getPos(), 24, 24, 24), EntityPredicates.VALID_LIVING_ENTITY).isEmpty()) {
 			if (ticksWarned<=FADE_DURATION) ticksWarned++;
 		} else {
 			if (ticksWarned > 0) ticksWarned--;
