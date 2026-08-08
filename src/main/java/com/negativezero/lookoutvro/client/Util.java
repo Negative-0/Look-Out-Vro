@@ -35,7 +35,7 @@ public class Util {
 	
 	public static void drawTexture(DrawableHelper context, Identifier sprite, int x, int y, int width, int height, float opacity) {
 //		int i = ColorHelper.getWhite(opacity);
-		MinecraftClient mc = MinecraftClient.getInstance();
+//		MinecraftClient mc = MinecraftClient.getInstance();
 		RenderSystem.disableDepthTest();
 		RenderSystem.depthMask(false);
 		RenderSystem.defaultBlendFunc();
@@ -51,8 +51,8 @@ public class Util {
 			0.0F,
 			width,
 			height,
-			height,
-			width
+			width,
+			height
 		);
 		RenderSystem.depthMask(true);
 		RenderSystem.enableDepthTest();

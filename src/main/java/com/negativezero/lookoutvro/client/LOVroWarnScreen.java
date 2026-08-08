@@ -6,7 +6,6 @@ import com.negativezero.lookoutvro.client.config.LOVroConfig;
 import me.shedaniel.autoconfig.AutoConfig;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawableHelper;
-import net.minecraft.client.gui.hud.BackgroundHelper.ColorMixer;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.entity.mob.CreeperEntity;
@@ -17,6 +16,7 @@ import net.minecraft.text.Text;
 import net.minecraft.text.TranslatableText;
 import net.minecraft.util.Formatting;
 import net.minecraft.util.math.Box;
+import net.minecraft.util.math.ColorHelper.Argb;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3i;
 
@@ -75,11 +75,11 @@ public class LOVroWarnScreen {
 		for (int i=0; i<4; i++) {
 			Util.drawTexture(context, HudTextures.WARNING, i%2==0?edgePad:(width-edgePad-cornerSize.getX()), i/2==0?edgePad:(height-cornerSize.getY()-edgePad), cornerSize.getX(), cornerSize.getY(), opacity*alpha);
 		}
-		int argb = ColorMixer.getArgb((int) MathHelper.clamp(alpha*255, 0, 255), 255, 255, 255);
+		int argb = Argb.getArgb((int) MathHelper.clamp(alpha*255, 0, 255), 255, 255, 255);
 		DrawableHelper.fill(Util.stack, width/11, chatY+chatSize.getY()*2/7, width/10+chatSize.getX()+width/10/11, chatY+chatSize.getY()*5/7, argb);
 		Text warningText = new TranslatableText("gui.overlay.creeper_warning").setStyle(Style.EMPTY.withColor(Formatting.BLACK));
 		OrderedText text = warningText.asOrderedText();
-		if (ColorMixer.getAlpha(argb)>0) {
+		if (Argb.getAlpha(argb)>0) {
 			mc.textRenderer.draw(Util.stack, text, width/10+chatSize.getX()/2-mc.textRenderer.getWidth(text)/2, chatY+chatSize.getY()*5/11, argb);
 		}
 //		DrawableHelper.drawCenteredText(Util.stack, mc.textRenderer, warningText, width/10+chatSize.getX()/2, chatY+chatSize.getY()*5/11, argb);
