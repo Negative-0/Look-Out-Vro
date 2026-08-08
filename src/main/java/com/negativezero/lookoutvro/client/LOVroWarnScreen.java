@@ -13,7 +13,6 @@ import net.minecraft.predicate.entity.EntityPredicates;
 import net.minecraft.text.OrderedText;
 import net.minecraft.text.Style;
 import net.minecraft.text.Text;
-import net.minecraft.text.TranslatableText;
 import net.minecraft.util.Formatting;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.ColorHelper.Argb;
@@ -77,7 +76,7 @@ public class LOVroWarnScreen {
 		}
 		int argb = Argb.getArgb((int) MathHelper.clamp(alpha*255, 0, 255), 255, 255, 255);
 		DrawableHelper.fill(Util.stack, width/11, chatY+chatSize.getY()*2/7, width/10+chatSize.getX()+width/10/11, chatY+chatSize.getY()*5/7, argb);
-		Text warningText = new TranslatableText("gui.overlay.creeper_warning").setStyle(Style.EMPTY.withColor(Formatting.BLACK));
+		Text warningText = Text.translatable("gui.overlay.creeper_warning").setStyle(Style.EMPTY.withColor(Formatting.BLACK));
 		OrderedText text = warningText.asOrderedText();
 		if (Argb.getAlpha(argb)>0) {
 			mc.textRenderer.draw(Util.stack, text, width/10+chatSize.getX()/2-mc.textRenderer.getWidth(text)/2, chatY+chatSize.getY()*5/11, argb);
