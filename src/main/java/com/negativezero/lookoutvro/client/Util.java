@@ -1,21 +1,19 @@
 package com.negativezero.lookoutvro.client;
 
+import org.joml.Vector2i;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.gui.DrawableHelper;
-import net.minecraft.client.render.GameRenderer;
-import net.minecraft.client.util.Window;
+import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.util.Identifier;
-import net.minecraft.util.math.Vec3i;
 
 public class Util {
 	
 	public static MatrixStack stack;
 	public final static float HALF_PI = Float.valueOf((float) (Math.PI/2.0d));
 
-	public static void renderOverlay(DrawableHelper context, Identifier texture, float opacity) {
+	public static void renderOverlay(DrawContext context, Identifier texture, float opacity) {
 //		int i = ColorHelper.getWhite(opacity);
 //		
 //		context.drawTexture(
@@ -33,20 +31,15 @@ public class Util {
 //		);
 	}
 	
-	public static void drawTexture(DrawableHelper context, Identifier sprite, int x, int y, int width, int height, float opacity) {
-//		int i = ColorHelper.getWhite(opacity);
-//		MinecraftClient mc = MinecraftClient.getInstance();
+	public static void drawTexture(DrawContext context, Identifier sprite, int x, int y, int width, int height, float opacity) {
+		if (opacity<=0) return;
 		RenderSystem.disableDepthTest();
 		RenderSystem.depthMask(false);
-		RenderSystem.defaultBlendFunc();
 		RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, opacity);
-		RenderSystem.setShader(GameRenderer::getPositionTexShader);
-		RenderSystem.setShaderTexture(0, sprite);
-		DrawableHelper.drawTexture(
-			stack,
+		context.drawTexture(
+			sprite,
 			x,
 			y,
-			context.getZOffset(),
 			0.0F,
 			0.0F,
 			width,
@@ -59,16 +52,15 @@ public class Util {
 		RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
 	}
 
-	public static Vec3i getScaledSize(double ratio, double screenPercent) {
-		Window window = MinecraftClient.getInstance().getWindow();
-		int width = window.getScaledWidth();
-		int height = window.getScaledHeight();
+	public static Vector2i getScaledSize(double ratio, double screenPercent, DrawContext context) {
+		int width = context.getScaledWindowWidth();
+		int height = context.getScaledWindowHeight();
 		if (height>width) height = (int) (width/ratio);
 		else width = (int) (height*ratio);
-		return new Vec3i(width*screenPercent, height*screenPercent, width*screenPercent);
+		return new Vector2i(width, height).div((float) (1/screenPercent));
 	}
 
-	public static void drawTexture(DrawableHelper context, Identifier vro, int x, int y, int width, int height) {
+	public static void drawTexture(DrawContext context, Identifier vro, int x, int y, int width, int height) {
 		drawTexture(context, vro, x, y, width, height, 1.0f);
 	}
 	

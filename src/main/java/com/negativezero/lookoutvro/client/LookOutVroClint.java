@@ -19,7 +19,7 @@ public class LookOutVroClint implements ClientModInitializer {
 		
 		ClientTickEvents.START_WORLD_TICK.register(LOVroWarnScreen::updateWarning);
 //		HudElementRegistry.attachElementAfter(VanillaHudElements.MISC_OVERLAYS, LookOutVro.id("warning_overlay"), LOVroWarnScreen::render);
-		HudRenderCallback.EVENT.register(LOVroWarnScreen::oldRender);
+		HudRenderCallback.EVENT.register(LOVroWarnScreen::render);
 //		ScreenRegistry.register(null, null);
 	}
 
